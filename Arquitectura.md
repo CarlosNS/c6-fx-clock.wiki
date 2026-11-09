@@ -1,4 +1,4 @@
-## Capas del firmware
+﻿## Capas del firmware
 
 ```
 transportes   web.c (HTTP + WebSocket)     ble.c (GATT, NimBLE)     console.c (serie)
@@ -64,6 +64,7 @@ Una por mensaje (lista completa en `src/control.h`):
 | `dbgtime <h> <m>` | Previsualiza otra hora del día (`-1 0` = hora real) |
 | `mode ble\|update\|usb` | Reinicia en ese modo |
 | `update apply <url del manifiesto>` | Actualiza por internet |
+| `ota begin <tamaño> <sha256> <versión>` / `ota abort` | Actualización por Bluetooth desde el móvil (solo Bluetooth; ver [[Protocolo Bluetooth]]) |
 | `unpair` | Olvida todos los móviles emparejados |
 
 Solo por Bluetooth: `get info`, `get status`, `get faces`, `shot` (captura de pantalla) y `sync done` (fin de una sincronización). Ver [[Protocolo Bluetooth]].
