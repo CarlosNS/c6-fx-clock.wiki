@@ -1,12 +1,12 @@
-El reloj trae **22 esferas**, todas dibujadas por código a 30 fps y a pantalla completa, siguiendo las esquinas redondeadas de la pantalla.
+El reloj trae **25 esferas**, todas dibujadas por código a 30 fps y a pantalla completa, siguiendo las esquinas redondeadas de la pantalla. Además, con la app del móvil puedes hacer **las tuyas** con una foto o un GIF: ver [Mis esferas](#mis-esferas).
 
-- Se cambian **deslizando** a izquierda o derecha, con una **pulsación corta de BOOT**, en la app **Esferas** del reloj (o manteniendo el dedo en la esfera), desde la app del móvil o desde la página; con *cambio automático* pasan solas cada 30 s. En la app, **Esferas del cambio automático → Elegir** deja quitar las que no quieras que salgan solas: siguen disponibles a mano.
+- Se cambian **deslizando** a izquierda o derecha, con una **pulsación corta de BOOT** (las dos siguen el orden del selector: por grupos y al final todas las de *Mis esferas*), en la app **Esferas** del reloj (o manteniendo el dedo en la esfera), desde la app del móvil o desde la página; con *cambio automático* pasan solas cada 30 s. En la app, **Esferas del cambio automático → Elegir** deja quitar las que no quieras que salgan solas: siguen disponibles a mano.
 - Las que tienen ajustes propios o son interactivas lo indican con los botones *Tocar* y *Opciones* de la sección Esferas de la app (ver [[Página de control]]).
 - Las capturas son de la pantalla real (410×502, con sus esquinas), sacadas con `GET /screenshot`.
 - ¿Echas alguna en falta? [[Crear una esfera]] explica cómo hacer la tuya.
 - Los números 10, 16 y 20 están **retirados**: eran esferas eliminadas (El grito, Acuario y Cuento) y no se vuelven a usar, para que ningún reloj cambie de esfera al actualizar. Si un reloj tenía elegida una de ellas, muestra la siguiente.
 
-Índice: [Efectos](#efectos) · [Videojuegos](#videojuegos) · [Arte](#arte) · [Naturaleza y espacio](#naturaleza-y-espacio) · [Relojes y útiles](#relojes-y-útiles)
+Índice: [Efectos](#efectos) · [Videojuegos](#videojuegos) · [Arte](#arte) · [Naturaleza y espacio](#naturaleza-y-espacio) · [Relojes y útiles](#relojes-y-útiles) · [Mis esferas](#mis-esferas)
 
 ## Efectos
 
@@ -70,7 +70,7 @@ El reloj trae **22 esferas**, todas dibujadas por código a 30 fps y a pantalla 
 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx19.png" alt="Esfera Gol" width="205">
 
-*Número 19* — Jugada de fútbol en 16 bits con un delantero inspirado en Mbappé: regate, salto sobre una entrada, gol por la escuadra con el portero vencido, confeti y celebración con los brazos cruzados. Arriba, la grada con los focos y el marcador del estadio con la hora. Los jugadores son esqueletos 2D rasterizados a media resolución con sombreado y contorno, así cada pose se interpola suave.
+*Número 19* — Jugada de fútbol en 16 bits con un delantero con el 10: regate, salto sobre una entrada, gol por la escuadra con el portero vencido, confeti y celebración con los brazos cruzados. Arriba, la grada con los focos y el marcador del estadio con la hora, con la barra de los segundos debajo. Los jugadores son esqueletos 2D rasterizados a media resolución con sombreado y contorno, así cada pose se interpola suave.
 
 ## Arte
 
@@ -86,6 +86,22 @@ El reloj trae **22 esferas**, todas dibujadas por código a 30 fps y a pantalla 
 
 *Número 11* — Foto del Apolo 8 (NASA, 1968): Tierra 3D con continentes y nubes que giran saliendo sobre la Luna.
 
+### Trueno y peluches
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx27.png" alt="Esfera Trueno y peluches" width="205">
+
+*Número 27* — Un día en la vida de un guitarrista de thrash metal (un rockero grande y fuerte de pelo largo; banda inventada: ni nombre, ni logo, ni músicos reales), en pixel art de 16 bits con volumen, tramado y contornos de color. La escena cambia con la hora y cada una tiene su animación:
+
+- **0–8:** duerme abrazado a **Rosita**, su osito de peluche rosa, bajo un haz de luna con polvo flotando; respira y le salen las Z.
+- **8–11:** medio dormido en la cocina, con ojeras y una taza negra entre las manos; el amanecer entra por la persiana y el vapor sube en espiral.
+- **11–13:** sentado en el amplificador, afina con cara de pocos amigos su guitarra en V; el afinador de pinza tiene la luz en rojo hasta que la cuerda queda en verde, y le resbala una gota de sudor.
+- **13–16:** el garaje del ensayo: cartones de huevos, el amplificador con sus cuatro conos, dos guitarras puntiagudas, micro, cables y pedal; del amplificador salen ondas de sonido.
+- **16–19:** la furgoneta negra de gira, con llamas pintadas y el equipo en la baca, hacia la puesta de sol; colinas, postes y rayas de la carretera pasan a distintas velocidades.
+- **19–23:** el concierto: focos rojos, ámbar y blancos que se cruzan, columnas de fuego, el público con los cuernos en alto y la hora grande en medio.
+- **23–24:** derrotado en un sofá de cuero viejo, con la cabeza caída, un brazo colgando y la lata en el suelo, y una caja de pizza abierta delante; solo le alumbra una tele fuera de plano, con su parpadeo azulado.
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx27-escenas.png" alt="Las siete escenas de Trueno y peluches" width="100%">
+
 ## Naturaleza y espacio
 
 ### Sakura
@@ -94,11 +110,17 @@ El reloj trae **22 esferas**, todas dibujadas por código a 30 fps y a pantalla 
 
 *Número 12* — Cerezo en flor junto a un estanque: pétalos que caen revoloteando y ondas donde tocan el agua.
 
+### Disfruta
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx25.png" alt="Esfera Disfruta" width="205">
+
+*Número 25* — Para el tiempo libre: un prado con la hierba y un árbol mecidos por el viento a rachas, nubes lentas, flores y semillas flotando. Sigue la hora real, como *Aventura*: cielo azul a mediodía, dorado por la mañana temprano y al caer la tarde, el sol cruzando el cielo y poniéndose tras las colinas, y de noche luna, estrellas, luciérnagas sobre la hierba y, de vez en cuando, fuegos artificiales. No tiene hora a propósito: solo pone «Disfruta» («Relax» en inglés).
+
 ### Lluvia
 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx17.png" alt="Esfera Lluvia" width="205">
 
-*Número 17* — Gotas-lente en el cristal sobre una ciudad desenfocada, hora en neón que parpadea.
+*Número 17* — Gotas-lente en el cristal sobre una ciudad desenfocada, hora en neón que parpadea. Las gotas resbalan hacia donde inclines el reloj (acelerómetro) y la lluvia de fuera se inclina con él; con el reloj plano, se quedan quietas.
 
 ### Agujero negro
 
@@ -114,17 +136,17 @@ El reloj trae **22 esferas**, todas dibujadas por código a 30 fps y a pantalla 
 
 *Número 9* — La hora muy grande, horas encima de minutos, sobre un espectro tenue de las redes WiFi de alrededor (escaneo en segundo plano).
 
-### Arena
+### Coloso
 
-<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx14.png" alt="Esfera Arena" width="205">
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx14.png" alt="Esfera Coloso" width="205">
 
-*Número 14* — Reloj de arena con física de granos: se vacía exactamente en un minuto y gira.
+*Número 14* — Un reloj de arena del tamaño de una torre, visto desde abajo entre dos columnas que se pierden en el cielo del desierto al atardecer; las nubes lo cruzan a media altura y una figura diminuta lo mira desde el suelo. La arena tarda una hora en caer: el montón de abajo son los minutos que han pasado. La hora, grabada en oro en la base. (Hasta la 3.0.0-beta.8 se llamaba *Arena* y era un reloj de arena de un minuto.)
 
 ### Engranajes
 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx15.png" alt="Esfera Engranajes" width="205">
 
-*Número 15* — Reloj mecánico de esqueleto: engranajes que engranan, volante oscilante, agujas con segundero y la hora digital al lado.
+*Número 15* — Dentro de una torre del reloj gótica: engranajes enormes de bronce y hierro que avanzan a tirones con cada segundo, cadenas con contrapesos que bajan a lo largo de la hora, un péndulo, la esfera con números romanos y segundero, y la luz de la luna entrando por un ventanal ojival con polvo flotando. La hora también se lee abajo.
 
 ### Tiempo
 
@@ -149,6 +171,20 @@ El reloj trae **22 esferas**, todas dibujadas por código a 30 fps y a pantalla 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx24.png" alt="Esfera Ónix" width="205">
 
 *Número 24* — Analógica minimalista hecha para la pantalla AMOLED: fondo negro puro, con esos píxeles apagados, minutería de puntos tenues, índices finos, agujas en blanco cálido y, como segundero, una estela de luz que recorre la minutería. Las agujas se mueven sin saltos. Todo el dibujo se desplaza 2 píxeles cada minuto para no marcar la pantalla. El **color del acento** (estela y centro) se elige en la app; sin segundos, la estela desaparece.
+
+### El escultor
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx26.png" alt="Esfera El escultor" width="205">
+
+*Número 26* — Tu objetivo de pasos como una escultura: un escultor talla la estatua de un corredor en un bloque de piedra. Hay once escenas, una por cada 10 % del objetivo; la talla baja por el bloque y el escultor trabaja subido al andamio. Al 100 % la estatua brilla en mármol y oro, con rayos y destellos, y el escultor lo celebra. Arriba la hora; abajo los pasos y el porcentaje. El objetivo se cambia en el reloj o en la app.
+
+## Mis esferas
+
+*Número 28* — La esfera que haces tú en la app del móvil (ver [[App Android]]): de fondo, una **foto** o un **GIF** de la galería encuadrado a la pantalla, o varios que cambian a lo largo del día por **tramos**; encima, la hora **digital** (con la fuente, el tamaño, el sitio, el color, el contorno o la sombra, los segundos y la fecha que elijas) o **analógica**, con agujas clásicas o con agujas que salen del borde para dejar ver el fondo. El GIF se repite mientras la pantalla está encendida y vuelve a empezar al encenderla; con la pantalla apagada no gasta nada.
+
+- Necesita una **microSD** en el reloj: cada esfera se guarda en `/esferas/<número>/`. Sin tarjeta, la app no deja guardarla y la esfera lo avisa.
+- Puedes tener varias; se ponen desde la app o desde el escaparate de la app **Esferas** del reloj, donde salen al final, con la miniatura de su imagen. Mientras no pongas ninguna, el número 28 no sale al deslizar. No entra en el cambio automático: se pone a propósito.
+- El móvil guarda una **copia** de cada una, así que si la tarjeta se pierde o se formatea, *Restaurar en el reloj* las vuelve a mandar.
 
 ## ¿Una esfera nueva?
 

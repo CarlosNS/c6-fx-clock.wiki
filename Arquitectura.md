@@ -65,8 +65,15 @@ Una por mensaje (lista completa en `src/control.h`):
 | `mode ble\|update\|usb` | Reinicia en ese modo |
 | `update apply <url del manifiesto>` | Actualiza por internet |
 | `ota begin <tamaño> <sha256> <versión>` / `ota abort` | Actualización por Bluetooth desde el móvil (solo Bluetooth; ver [[Protocolo Bluetooth]]) |
+| `reset settings` | Ajustes de fábrica, menos el idioma |
+| `steplog 1` / `steplog 0` | Graba el acelerómetro para calibrar el podómetro y lo guarda en `/pasos/` de la microSD |
+| `find 1` / `find 0`, `findphone 0` | Buscar el reloj; el móvil dejó de sonar (`find.c`) |
+| `alarm add <h> <m> <días>` | Crea una alarma encendida (días: máscara, bit 0 = lunes; 0 = una vez) |
+| `alarm <i> time <h> <m>` / `days <máscara>` / `del` | Cambia la hora o los días de una alarma, o la borra |
 | `alarm <i> label <texto>` / `anim <n>` / `on <0\|1>` / `test` | Etiqueta, animación, encendido de una alarma, o hacerla sonar ya |
 | `unpair` | Olvida todos los móviles emparejados |
+| `cust list` / `sel <n>` / `try <n>` / `del <n>` / `reload <n>` | Mis esferas: lista de la microSD, poner una (0 = ninguna), enseñarla 8 s, borrarla, volver a leerla tras recibirla |
+| `file begin <tamaño> <sha256> <ruta>` / `file abort` | Un archivo a `/esferas/` de la microSD (solo Bluetooth; ver [[Protocolo Bluetooth]]) |
 
 Solo por Bluetooth: `get info`, `get status`, `get faces`, `get alarms`, `get files <ruta>`, `shot` (captura de pantalla) y `sync done` (fin de una sincronización). Ver [[Protocolo Bluetooth]]. Por WiFi, lo mismo son las peticiones `GET` de [[Página de control]].
 
@@ -74,7 +81,7 @@ Solo por Bluetooth: `get info`, `get status`, `get faces`, `get alarms`, `get fi
 
 | Clave | Rango | Significado |
 |---|---|---|
-| `fx` | 0–24 | Esfera |
+| `fx` | 0–24 | Esfera (desde la app o la página, el reloj vuelve a la esfera si estaba en un menú) |
 | `auto` | 0/1 | Cambio automático cada 30 s |
 | `fxoff` | 0–2³¹−1 | Esferas que el cambio automático se salta: máscara de bits, el bit *n* es la esfera *n* (máximo 31 esferas) |
 | `spd` | 10–300 | Velocidad de las animaciones (%) |
@@ -85,6 +92,8 @@ Solo por Bluetooth: `get info`, `get status`, `get faces`, `get alarms`, `get fi
 | `aon` | 0/1 | Pantalla siempre encendida |
 | `wks` | 3–600 | Segundos que se queda encendida |
 | `raise` | 0/1 | Encender al levantar la muñeca |
+| `tap` | 0–2 | Tocar la pantalla apagada: 0 no la enciende, 1 un toque, 2 doble toque |
+| `voice` | 0/1 | Órdenes de voz: mantener BOOT graba una para la app (`voice.c`) |
 | `lang` | 0/1 | Idioma: español o inglés |
 | `dnd` | 0/1 | No molestar: alarmas y llamadas sin sonido |
 | `vol` | 0–100 | Volumen del altavoz |
@@ -99,6 +108,8 @@ Añadir un ajuste es **una línea** en la tabla de `settings.c`: se guarda en NV
 
 Cada esfera es un `src/fx_*.c` con una función que dibuja un fotograma completo, y una entrada en `fx_list` (`src/fx_common.c`) con su nombre, grupo, lienzo, descripción, si es interactiva y sus ajustes propios. La app y la web construyen su menú a partir de ese catálogo (`get faces` o `GET /faces`), así que una esfera nueva aparece sola. Ver [[Crear una esfera]].
 
+**Mis esferas** (`fx_custom.c`, número 28, grupo -1 para que no salga en la lista del reloj) dibuja la esfera propia elegida (ajuste `cust`). Lee de la microSD `/esferas/<n>/face.json` (con cJSON) y el fondo: `bg.jpg` de 410×502, o `anim.bin` («MAN1», una tabla con la duración, la posición y el tamaño de cada fotograma, y los fotogramas JPEG de 274×336, que se amplían ×1,5). Los JPEG se descodifican con el TJpgDec de la ROM. La hora se dibuja con las mismas fuentes y las mismas reglas que la vista previa de la app (`src/webapp/miesferas.js`): el alfa de cada glifo a una máscara, el contorno (dilatándola) o la sombra, y el color encima. `tools/font_atlas.py` saca las fuentes del firmware a `src/webapp/fuentes.png` y `fuentes.json` para el editor.
+
 ## Modos de arranque (`bootmode.c`)
 
 - **Normal** (`ble` o `wifi`, que significan lo mismo): WiFi y Bluetooth a la vez.
@@ -111,7 +122,7 @@ En los dos de una sola vez, al entrar, el modo guardado ya es el de vuelta, así
 
 `src/index.html` es una página de una sola pieza con secciones (`#inicio`, `#esferas`, `#alarmas`, `#archivos`, `#ajustes`…): el `#` de la dirección dice cuál se ve, así que el botón atrás del navegador o del móvil recorre las secciones. Los textos están en español en el HTML y en inglés en `data-en`; `tr(es, en)` hace lo mismo en el script, y el idioma es el ajuste `lang` del reloj.
 
-Sus imágenes y fuentes están en `src/web/`: vistas previas de las esferas (`fxN.webp`, N = número de la esfera) y de las animaciones de alarma (`alarmN.webp`), sacadas del reloj con `tools/web_previews.py`, y Jersey 10 y VT323 recortadas a los caracteres latinos. `tools/web_pack.py` las junta en `src/web.pack` antes de cada compilación (PlatformIO lo lanza solo) y el reloj las sirve en `/a/<nombre>`. La app copia la carpeta tal cual.
+Sus imágenes y fuentes están en `src/web/`: vistas previas de las esferas (`fxN.webp`, N = número de la esfera) y de las animaciones de alarma (`alarmN.webp`), sacadas del reloj con `tools/web_previews.py`, y Jersey 10 y VT323 recortadas a los caracteres latinos. `tools/web_pack.py` las junta en `src/web.pack` antes de cada compilación (PlatformIO lo lanza solo) y el reloj las sirve en `/a/<nombre>`. La app copia la carpeta tal cual. En el mismo paquete van, como `thumb/fxN.jpg`, las miniaturas del selector de esferas (`src/thumbs/`, 200×245, hechas desde las vistas previas con `tools/face_thumbs.py`); `app_faces.c` las descodifica con TJpgDec en una tarea de fondo, solo las siete más cercanas al centro.
 
 ## La app Android
 
@@ -121,6 +132,7 @@ Kotlin, con la misma página de control (`src/index.html`, `src/transport.js` y 
 - el enlace Bluetooth (`ClockBle`), que mantiene abierto un servicio en primer plano (`LinkService`) mientras el reloj está cerca;
 - detectar el reloj cerca (`ClockPresence`), que arranca ese servicio;
 - la música y las llamadas (`PhoneWatch`, un lector de notificaciones, y `Phone`, que habla con el reloj);
-- la sincronización periódica de reserva con WorkManager (`SyncWorker`) y actualizarse (`AppUpdate`).
+- la sincronización periódica de reserva con WorkManager (`SyncWorker`) y actualizarse (`AppUpdate`);
+- Mis esferas (`CustomFaces`): la copia de cada esfera en el móvil (`files/esferas/<n>/`, que la página lee en `/mis/`), el selector de imágenes y el envío de archivos al reloj. El editor (`src/webapp/miesferas.js`) solo se copia en la app, no en el firmware.
 
 La página habla con Kotlin por `window.ClockBridge`.
