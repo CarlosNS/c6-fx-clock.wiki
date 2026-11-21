@@ -202,6 +202,8 @@ app_take_drag(&dx, &dy);   // movimiento acumulado desde el fotograma anterior (
 
 También tienes `g_app.touch` (si el dedo está en el panel ahora mismo) y `g_app.tx`, `g_app.ty` (su posición, de 0 a 1000). Ejemplos: `fx_lava.c` (la bola sigue al dedo) y `fx_life.c` (dibujar células).
 
+Un **toque** (dedo que se levanta sin moverse) llega como `g_app.touch` durante unos 120 ms sin ningún movimiento en `app_take_drag`: si al soltar no se ha movido nada, es un toque. Ejemplo: `fx_dunes.c` (arrastrar ilumina la arena, tocar lanza una onda).
+
 **En el propio reloj** pasa lo mismo con la pantalla táctil: en una esfera interactiva, el dedo llega a la esfera como si fuera el panel de la app. Los gestos que empiezan en un borde siguen siendo del sistema (ajustes rápidos, lanzador), así que el dedo no se queda atrapado.
 
 ## Ajustes propios
@@ -246,7 +248,7 @@ Cada entrada de `fx_list` (`src/fx_common.c`) describe la esfera para el firmwar
 | `.desc` | `"Burbujas que…"` | Una o dos frases para la esfera actual en la sección Esferas de la app |
 | `.opts` | `"bb"` | Solo si tiene [ajustes propios](#ajustes-propios) |
 
-**Las esferas nuevas van siempre al final.** El número de cada esfera es su posición en la lista, y los relojes lo guardan (la esfera elegida, el cambio automático). Si insertas una en medio o reordenas, a quien actualice le cambiará la esfera. El cambio automático se salta las esferas que el usuario quita en la app (`fxoff`, máscara de 31 bits: hay un `_Static_assert` en `fx.h` que avisa si pasas de 31 esferas). La app las agrupa por `.group`, así que el orden de la lista no se ve. La app lee el catálogo del propio reloj, así que no hay que tocarla.
+**Las esferas nuevas van siempre al final.** El número de cada esfera es su posición en la lista, y los relojes lo guardan (la esfera elegida, el cambio automático). Si insertas una en medio o reordenas, a quien actualice le cambiará la esfera. El cambio automático se salta las esferas que el usuario quita en la app (`fxoff` para las esferas 0 a 30 y `fxoff2` para las 31 a 61, dos máscaras de 31 bits: hay un `_Static_assert` en `fx.h` que avisa si pasas de 62 esferas). La app las agrupa por `.group`, así que el orden de la lista no se ve. La app lee el catálogo del propio reloj, así que no hay que tocarla.
 
 **Para quitar una esfera, se retira, no se borra de la lista.** Su entrada se queda en `fx_list` como `{.name = "RETIRED", .retired = true, .label = "", .desc = ""}`, con un comentario que diga cuál era, y se borra su archivo `fx_*.c`, sus prototipos en `fx.h` y su línea en `src/CMakeLists.txt`. El reloj salta los números retirados (si uno estaba elegido, muestra la siguiente esfera), el catálogo los envía con grupo `-1` para que ni la app ni la página los enseñen, y `FX_COUNT` no cambia. Un número retirado no se reutiliza nunca: hoy lo están el 10, el 16 y el 20.
 

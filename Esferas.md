@@ -1,4 +1,4 @@
-El reloj trae **25 esferas**, todas dibujadas por código a 30 fps y a pantalla completa, siguiendo las esquinas redondeadas de la pantalla. Además, con la app del móvil puedes hacer **las tuyas** con una foto o un GIF: ver [Mis esferas](#mis-esferas).
+El reloj trae **29 esferas**, todas dibujadas por código a 30 fps y a pantalla completa, siguiendo las esquinas redondeadas de la pantalla. Además, con la app del móvil puedes hacer **las tuyas** con una foto o un GIF: ver [Mis esferas](#mis-esferas).
 
 - Se cambian **deslizando** a izquierda o derecha, con una **pulsación corta de BOOT** (las dos siguen el orden del selector: por grupos y al final todas las de *Mis esferas*), en la app **Esferas** del reloj (o manteniendo el dedo en la esfera), desde la app del móvil o desde la página; con *cambio automático* pasan solas cada 30 s. En la app, **Esferas del cambio automático → Elegir** deja quitar las que no quieras que salgan solas: siguen disponibles a mano.
 - Las que tienen ajustes propios o son interactivas lo indican con los botones *Tocar* y *Opciones* de la sección Esferas de la app (ver [[Página de control]]).
@@ -45,6 +45,53 @@ El reloj trae **25 esferas**, todas dibujadas por código a 30 fps y a pantalla 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx13.png" alt="Esfera Synthwave" width="205">
 
 *Número 13* — Sol a franjas, rejilla de neón, palmeras, números cromados.
+
+### Dunas
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx29.png" alt="Esfera Dunas" width="205">
+
+*Número 29* — Un desierto hecho de puntos de luz sobre el negro de la AMOLED, visto con una cámara baja: las dunas avanzan despacio hacia ti, los puntos cercanos son grandes y los lejanos diminutos y se apagan con la distancia, las caras que miran a la luz brillan y las crestas tapan lo que hay detrás. El relieve sale del ruido Perlin, el mismo tipo de ruido con el que se generan los terrenos de muchos videojuegos. La hora flota en el cielo, hecha también de puntos, que se recolocan uno a uno al cambiar el minuto.
+
+Es interactiva: al **pasar el dedo**, la arena (y el cielo) se ilumina por donde pasa y se apaga poco a poco; un **toque** lanza una onda sobre la arena. Mantener el dedo quieto sigue abriendo el escaparate.
+
+En la app (*Esferas → Dunas → Opciones*) se elige:
+
+- **Color:** Hielo (azul claro y azul, el de serie), Abismo, Aurora, Lavanda, Ámbar o Plata.
+- **Dunas:** *Crestas* (marcadas), *Suaves* o *Curvas* (curvas de nivel que se mueven sobre la arena).
+- **Hora:** *Grande*, *Pequeña* o *Al tocar* (solo aparece 5 s después de tocar la pantalla).
+- **Puntos:** finos, normales o gruesos.
+- **Brillo.** La velocidad es la de cualquier esfera (*Velocidad de esta esfera*).
+
+### Mariposa
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx30.png" alt="Esfera Mariposa" width="205">
+
+*Número 30* — Una partícula de luz sigue las ecuaciones de Lorenz, el ejemplo más famoso de caos: nunca pasa dos veces por el mismo sitio, pero siempre dibuja las mismas dos alas. Deja una estela que se apaga con el tiempo, en 3D sobre el negro de la AMOLED: lo lejano se ve más tenue y donde la estela se cruza brilla más. La figura gira sola, despacio. Cada hora la partícula vuelve a empezar desde otro punto y la figura se dibuja de nuevo.
+
+Es interactiva: al **arrastrar** giras la figura (al soltar sigue girando un poco); un **toque** lanza otra partícula, de otro color, a una millonésima de la primera. Durante unos segundos van juntas y luego se separan: es el *efecto mariposa*. Dura 45 segundos. Mantener el dedo quieto sigue abriendo el escaparate.
+
+En la app (*Esferas → Mariposa → Opciones*) se elige:
+
+- **Atractor:** *Lorenz* (la mariposa, el de serie), *Aizawa* (una esfera atravesada por un tubo), *Thomas* (un laberinto que se enreda) o *Halvorsen* (tres lazos).
+- **Color:** Hielo, Aurora, Fuego, Lavanda o Plata.
+- **Hora:** *Arriba*, *Abajo* o *Al tocar* (aparece 5 s después de tocar la pantalla).
+- **Estela:** de 600 a 4.000 puntos.
+- **Brillo.**
+
+### Corriente
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx31.png" alt="Esfera Corriente" width="205">
+
+*Número 31* — Miles de partículas siguen las corrientes de un campo de ruido Perlin que cambia despacio y dejan trazos finos de luz sobre el negro de la AMOLED, como seda o humo. Al cruzar los números van más despacio y dejan más luz, y los números tienen un brillo suave propio: la hora aparece **tejida** en el propio flujo, y al cambiar el minuto el flujo borra la vieja y teje la nueva.
+
+Es interactiva: al **arrastrar** se forma un remolino alrededor del dedo; un **toque** suelta un puñado de partículas brillantes. Mantener el dedo quieto sigue abriendo el escaparate.
+
+En la app (*Esferas → Corriente → Opciones*) se elige:
+
+- **Estilo:** *Seda* (hilos largos, el de serie), *Humo* (trazos cortos y suaves) o *Río* (corrientes rápidas).
+- **Color:** Hielo, Aurora, Fuego, Lavanda o Plata.
+- **Hora:** *Tejida*, *Encima* (en el centro, sobre el flujo) o *Al tocar* (aparece 5 s después de tocar la pantalla).
+- **Partículas** (de 400 a 3.000), **turbulencia** y **brillo.**
 
 ## Videojuegos
 
@@ -127,6 +174,20 @@ El reloj trae **25 esferas**, todas dibujadas por código a 30 fps y a pantalla 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx18.png" alt="Esfera Agujero negro" width="205">
 
 *Número 18* — Disco de acreción con efecto Doppler, lente gravitatoria del disco trasero y anillo de fotones, con un halo cálido; las estrellas se curvan alrededor (ecuación de lente puntual).
+
+### Globos
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx32.png" alt="Esfera Globos" width="205">
+
+*Número 32* — Un cielo de verdad (fotos de [Poly Haven](https://polyhaven.com), de dominio público) que se mueve muy despacio y cambia con la hora del día: noche hasta las 5:30, amanecer de 6:00 a 7:30, día de 8:00 a 18:00, atardecer de 18:30 a 20:00 y noche desde las 20:30, fundiéndose de uno a otro en media hora; de noche titilan algunas estrellas. La hora, grande y en blanco con una sombra suave, en el centro. Globos de colores suben a intervalos irregulares, a veces en grupitos: detrás de la hora, pequeños, lentos y con algo de bruma; delante, más grandes y rápidos; y de vez en cuando uno pasa muy cerca, tapando las cifras. A la hora en punto hay una suelta de globos.
+
+Es interactiva: **tocar un globo** lo explota con un «pop» por el altavoz (sus trozos caen y el hilo cae dando vueltas); **arrastrar** sopla viento y los globos se desvían. Mantener el dedo quieto sigue abriendo el escaparate.
+
+En la app (*Esferas → Globos → Opciones*) se elige:
+
+- **Globos:** variados (de serie), pasteles, rojos o metalizados.
+- **Cielo:** *Según la hora* o *Siempre de día*.
+- **Cantidad** de globos y **sonido al explotar**.
 
 ## Relojes y útiles
 
