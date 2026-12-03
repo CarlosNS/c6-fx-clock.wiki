@@ -1,10 +1,10 @@
-El reloj trae **29 esferas**, todas dibujadas por código a 30 fps y a pantalla completa, siguiendo las esquinas redondeadas de la pantalla. Además, con la app del móvil puedes hacer **las tuyas** con una foto o un GIF: ver [Mis esferas](#mis-esferas).
+El reloj trae **28 esferas**, todas dibujadas por código a 30 fps y a pantalla completa, siguiendo las esquinas redondeadas de la pantalla. Además, con la app del móvil puedes hacer **las tuyas** con una foto o un GIF: ver [Mis esferas](#mis-esferas).
 
 - Se cambian **deslizando** a izquierda o derecha, con una **pulsación corta de BOOT** (las dos siguen el orden del selector: por grupos y al final todas las de *Mis esferas*), en la app **Esferas** del reloj (o manteniendo el dedo en la esfera), desde la app del móvil o desde la página; con *cambio automático* pasan solas cada 30 s. En la app, **Esferas del cambio automático → Elegir** deja quitar las que no quieras que salgan solas: siguen disponibles a mano.
 - Las que tienen ajustes propios o son interactivas lo indican con los botones *Tocar* y *Opciones* de la sección Esferas de la app (ver [[Página de control]]).
-- Las capturas son de la pantalla real (410×502, con sus esquinas), sacadas con `GET /screenshot`.
+- Las capturas son de la pantalla real (410×502, con sus esquinas), sacadas con `python tools/ble_shot.py` (por Bluetooth) o `sershot` (por la consola serie).
 - ¿Echas alguna en falta? [[Crear una esfera]] explica cómo hacer la tuya.
-- Los números 10, 16 y 20 están **retirados**: eran esferas eliminadas (El grito, Acuario y Cuento) y no se vuelven a usar, para que ningún reloj cambie de esfera al actualizar. Si un reloj tenía elegida una de ellas, muestra la siguiente.
+- Los números 9, 10, 16 y 20 están **retirados**: eran esferas eliminadas (WiFi, El grito, Acuario y Cuento) y no se vuelven a usar, para que ningún reloj cambie de esfera al actualizar. Si un reloj tenía elegida una de ellas, muestra la siguiente.
 
 Índice: [Efectos](#efectos) · [Videojuegos](#videojuegos) · [Arte](#arte) · [Naturaleza y espacio](#naturaleza-y-espacio) · [Relojes y útiles](#relojes-y-útiles) · [Mis esferas](#mis-esferas)
 
@@ -99,7 +99,7 @@ En la app (*Esferas → Corriente → Opciones*) se elige:
 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx05.png" alt="Esfera HUD" width="205">
 
-*Número 5* — Interfaz sci-fi: la hora arriba, temperatura del chip, señal WiFi y tiempo encendido en medio, y el anillo de segundos abajo; glitch cada minuto.
+*Número 5* — Interfaz sci-fi: la hora arriba, temperatura del chip, batería y tiempo encendido en medio, y el anillo de segundos abajo; glitch cada minuto.
 
 ### Aventura
 
@@ -149,6 +149,24 @@ En la app (*Esferas → Corriente → Opciones*) se elige:
 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx27-escenas.png" alt="Las siete escenas de Trueno y peluches" width="100%">
 
+### Caleidoscopio
+
+<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx33.png" alt="Esfera Caleidoscopio" width="205">
+
+*Número 33* — Un caleidoscopio de verdad: piezas de cristal dentro de un tubo, multiplicadas por espejos sobre el negro puro de la AMOLED. Con **tres espejos** los triángulos cubren la pantalla entera como un mosaico; con **dos**, forman un mandala redondo de 3 a 12 sectores. Las piezas caen hacia donde inclinas la muñeca (acelerómetro) y, con el reloj plano, se asientan despacio solas. Cada minuto tiene su propio mandala: al cambiar, el tubo da media vuelta y las piezas pasan a ser las del minuto siguiente. La hora, en cifras finas (la fuente Outfit), sobre una lente negra suave.
+
+Es interactiva: **arrastrar en círculo** alrededor del centro gira el tubo y las piezas ruedan; **un toque** lo agita.
+
+En la app (*Esferas → Caleidoscopio → Opciones*) se elige:
+
+- **Acabado:** oro (líneas doradas, estilo art déco), cristal (transparente con un borde irisado), nácar, tinta (un solo tono) o joyas (colores oscuros con emplomado de oro). El **tono** se elige para tinta y nácar.
+- **Espejos:** 3 (mosaico) o 2 (mandala), con su **simetría** (3 a 12) y el **reflejo** (espejo o molinillo).
+- **Visor:** pantalla entera o círculo.
+- **Piezas:** esquirlas, cristales, cuentas, aceite o pétalos, y su **cantidad** (pocas, normal o lleno).
+- **Giro del tubo** (parado, lento, medio o rápido) y su **sentido**.
+- **Hora:** grande, pequeña u oculta, y su estilo (lente negra, sencilla o recortada).
+- **Gravedad de la muñeca** y **un mandala por minuto** (si no, las piezas van a la deriva).
+
 ## Naturaleza y espacio
 
 ### Sakura
@@ -191,12 +209,6 @@ En la app (*Esferas → Globos → Opciones*) se elige:
 
 ## Relojes y útiles
 
-### WiFi
-
-<img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx09.png" alt="Esfera WiFi" width="205">
-
-*Número 9* — La hora muy grande, horas encima de minutos, sobre un espectro tenue de las redes WiFi de alrededor (escaneo en segundo plano).
-
 ### Coloso
 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx14.png" alt="Esfera Coloso" width="205">
@@ -237,15 +249,17 @@ En la app (*Esferas → Globos → Opciones*) se elige:
 
 <img src="https://raw.githubusercontent.com/wiki/CarlosNS/c6-fx-clock/images/fx26.png" alt="Esfera El escultor" width="205">
 
-*Número 26* — Tu objetivo de pasos como una escultura: un escultor talla la estatua de un corredor en un bloque de piedra. Hay once escenas, una por cada 10 % del objetivo; la talla baja por el bloque y el escultor trabaja subido al andamio. Al 100 % la estatua brilla en mármol y oro, con rayos y destellos, y el escultor lo celebra. Arriba la hora; abajo los pasos y el porcentaje. El objetivo se cambia en el reloj o en la app.
+*Número 26* — Tu objetivo de pasos como una escultura, al estilo de la cerámica griega de figuras rojas: en un templo enmarcado por una greca, un escultor con su exomis talla con mazo y cincel la estatua de un **atleta vencedor** que se ciñe la corona de olivo, subido a un andamio que baja a medida que avanza. Cada 10 % del objetivo la figura sale un tramo más de la piedra, de arriba abajo, con lo recién tallado todavía áspero; cada golpe suelta esquirlas. Al llegar al 100 % la estatua queda terminada sobre un pedestal, con la corona de oro, un resplandor rojo detrás y hojas de laurel cayendo, y el escultor descansa agotado contra una columna. Arriba, el porcentaje en una cinta y la hora; debajo, una barra con los pasos. El objetivo se cambia en el reloj o en la app.
+
+La escena está en pixel art y la estatua, a resolución completa, sale de fotos de museo de dominio público: el *Atleta Victorioso* del J. Paul Getty Museum, con los pies del *Diadúmeno* del Metropolitan Museum of Art.
 
 ## Mis esferas
 
 *Número 28* — La esfera que haces tú en la app del móvil (ver [[App Android]]): de fondo, una **foto** o un **GIF** de la galería encuadrado a la pantalla, o varios que cambian a lo largo del día por **tramos**; encima, la hora **digital** (con la fuente, el tamaño, el sitio, el color, el contorno o la sombra, los segundos y la fecha que elijas) o **analógica**, con agujas clásicas o con agujas que salen del borde para dejar ver el fondo. El GIF se repite mientras la pantalla está encendida y vuelve a empezar al encenderla; con la pantalla apagada no gasta nada.
 
-- Necesita una **microSD** en el reloj: cada esfera se guarda en `/esferas/<número>/`. Sin tarjeta, la app no deja guardarla y la esfera lo avisa.
+- Se guardan en la **memoria del reloj** (unos 18 MB; no hace falta microSD), cada una en `/esferas/<número>/`. Una foto ocupa unos 100 KB y un GIF hasta 3 MB. La app enseña el espacio libre en una barra y lo que ocupa cada esfera y, si una no cabe, lo avisa antes de mandarla. Al pasar a una versión con memoria propia (3.0.0-beta.15), el reloj copia una vez las que tenía en la microSD.
 - Puedes tener varias; se ponen desde la app o desde el escaparate de la app **Esferas** del reloj, donde salen al final, con la miniatura de su imagen. Mientras no pongas ninguna, el número 28 no sale al deslizar. No entra en el cambio automático: se pone a propósito.
-- El móvil guarda una **copia** de cada una, así que si la tarjeta se pierde o se formatea, *Restaurar en el reloj* las vuelve a mandar.
+- El móvil guarda una **copia** de cada una, así que si el reloj las pierde (por ejemplo, al reinstalar el firmware borrando todo), *Restaurar en el reloj* las vuelve a mandar.
 
 ## ¿Una esfera nueva?
 
